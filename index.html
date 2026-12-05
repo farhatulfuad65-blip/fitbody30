@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="FitBoy 30 - a safe 30-day beginner-friendly fitness challenge for teens.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <title>FitBoy 30 — ৩০ দিনের ফিটনেস চ্যালেঞ্জ</title>
+  <style>
+    :root{color-scheme:dark;--bg:#0b1220;--panel:#121d30;--panel2:#19263b;--text:#f4f7fb;--muted:#a8b5c8;--green:#61d69a;--line:#2a3950;--blue:#83b7ff}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#162944 0,#0b1220 55%);color:var(--text);font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif;min-height:100vh}
+    .wrap{max-width:980px;margin:auto;padding:22px 16px 48px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+    .brand{display:flex;align-items:center;gap:11px}.logo{width:46px;height:46px;border-radius:15px;background:linear-gradient(135deg,#61d69a,#40a9ff);display:grid;place-items:center;color:#07111f;font-size:25px;font-weight:900}
+    h1{font-size:clamp(25px,5vw,38px);margin:0;letter-spacing:-.8px}.sub{color:var(--muted);margin:5px 0 0;font-size:14px}
+    button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:12px;padding:10px 14px}
+    button:hover{border-color:var(--green)}button.primary{background:var(--green);border-color:var(--green);color:#071a13;font-weight:800}
+    .hero{margin:24px 0 16px;padding:22px;border:1px solid #31513f;border-radius:22px;background:linear-gradient(120deg,#183a34,#172a40);display:grid;grid-template-columns:1.3fr .7fr;gap:18px;align-items:center}
+    .hero h2{margin:0 0 8px;font-size:25px}.hero p{color:#d1e4dc;margin:0;line-height:1.55}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}
+    .stat,.card{background:rgba(18,29,48,.94);border:1px solid var(--line);border-radius:18px;padding:16px}.stat strong{display:block;font-size:25px}.stat span{color:var(--muted);font-size:12px}
+    .progress{height:10px;background:#27354b;border-radius:20px;overflow:hidden;margin-top:12px}.progress>div{height:100%;width:0;background:var(--green);transition:width .25s}
+    .layout{display:grid;grid-template-columns:1.05fr .95fr;gap:16px}.card h3{margin:0 0 14px;font-size:18px}
+    .calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:7px}.day{padding:8px 2px;min-height:48px;text-align:center;border-radius:10px;font-size:13px}.day small{display:block;color:var(--muted);font-size:10px}.day.done{background:#164936;border-color:#2c8b61}.day.active{outline:2px solid var(--blue);background:#1d3554}.day.rest{opacity:.72}
+    .tag{display:inline-block;border-radius:20px;padding:4px 9px;font-size:11px;background:#263b55;color:#c8dcf6;margin-bottom:10px}.exercise{padding:11px 0;border-bottom:1px solid var(--line)}.exercise:last-child{border:0}.exercise strong{display:block}.exercise span{color:var(--muted);font-size:13px}
+    .note{color:var(--muted);font-size:13px;line-height:1.6}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}.actions button{flex:1}
+    .safety{margin-top:16px;border:1px solid #69552c;background:#302817;border-radius:16px;padding:14px;color:#f3dfb4;font-size:13px;line-height:1.6}
+    .foot{text-align:center;color:var(--muted);font-size:12px;margin-top:22px}
+    @media(max-width:700px){.hero{grid-template-columns:1fr}.layout{grid-template-columns:1fr}.stats{gap:7px}.stat{padding:12px}.stat strong{font-size:21px}.wrap{padding:16px 12px 36px}}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><div class="logo">F</div><div><h1>FitBoy 30</h1><p class="sub" id="subtitle">৩০ দিনের ফিটনেস চ্যালেঞ্জ · বাসায় ব্যায়াম</p></div></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button id="modeBtn" aria-label="Switch workout mode">Advanced Mode: OFF</button>
+      <button id="langBtn" aria-label="Change language">English</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div>
+      <span class="tag" id="tagline">শুরু করো ধীরে, এগিয়ে চলো নিয়মিত</span>
+      <h2 id="welcome">তোমার ৩০ দিনের চ্যালেঞ্জ!</h2>
+      <p id="heroText">শক্তি, স্ট্যামিনা ও সুস্থ অভ্যাস গড়ো। প্রতিদিনের পরিকল্পনা দেখে নিজের গতিতে এগিয়ে চলো।</p>
+      <div class="progress"><div id="progressBar"></div></div>
+      <p class="note" id="progressText">০ / ৩০ দিন সম্পন্ন</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><strong id="doneCount">0</strong><span id="doneLabel">সম্পন্ন</span></div>
+      <div class="stat"><strong id="leftCount">30</strong><span id="leftLabel">বাকি</span></div>
+      <div class="stat"><strong id="percent">0%</strong><span id="percentLabel">অগ্রগতি</span></div>
+    </div>
+  </section>
+
+  <section class="layout">
+    <div class="card">
+      <h3 id="calendarTitle">📅 ৩০ দিনের ক্যালেন্ডার</h3>
+      <p class="note" id="calendarHint">একটি দিন বেছে নিয়ে সেই দিনের পরিকল্পনা দেখো।</p>
+      <div class="calendar" id="calendar"></div>
+      <p class="note" id="calendarLegend">সবুজ = সম্পন্ন · নীল = নির্বাচিত · বিশ্রাম = হালকা দিন</p>
+    </div>
+    <div class="card">
+      <span class="tag" id="dayTag">DAY 1</span>
+      <h3 id="planTitle">আজকের Workout</h3>
+      <p class="note" id="planIntro">প্রথমে ৫ মিনিট হালকা ওয়ার্ম-আপ করো।</p>
+      <div id="exerciseList"></div>
+      <div class="actions">
+        <button class="primary" id="completeBtn">✓ আজকের দিন সম্পন্ন</button>
+        <button id="nextBtn">পরের দিন →</button>
+      </div>
+      <p class="note" id="savedNote">তোমার অগ্রগতি এই ডিভাইসের ব্রাউজারে সংরক্ষিত থাকবে।</p>
+    </div>
+  </section>
+
+  <section class="card" style="margin-top:16px">
+    <h3 id="advancedTitle">⚡ Advanced Challenge</h3>
+    <p class="note" id="advancedIntro">Advanced Mode-এ ব্যায়ামের ভঙ্গি ও নিয়ন্ত্রণে বেশি মনোযোগ দাও। বেশি reps বা দ্রুত করার দরকার নেই।</p>
+    <div id="advancedList" class="layout" style="grid-template-columns:repeat(auto-fit,minmax(190px,1fr))">
+      <div class="exercise"><strong>Incline Push-up</strong><span>৬–১০ বার · ১–২ সেট</span></div>
+      <div class="exercise"><strong>Reverse Lunge</strong><span>প্রতি পায়ে ৬–৮ বার · ১–২ সেট</span></div>
+      <div class="exercise"><strong>Glute Bridge</strong><span>১০–১২ বার · ১–২ সেট</span></div>
+      <div class="exercise"><strong>Bird Dog</strong><span>প্রতি পাশে ৮ বার · ১–২ সেট</span></div>
+      <div class="exercise"><strong>Plank</strong><span>১৫–২৫ সেকেন্ড · ১–২ সেট</span></div>
+      <div class="exercise"><strong>Brisk Walking</strong><span>১০–১৫ মিনিট · আরামদায়ক গতি</span></div>
+    </div>
+    <p class="note" id="advancedSafety">একবারে একটি বিষয়ই একটু বাড়াবে—যেমন ১–২টি repetition। ভঙ্গি ঠিক না থাকলে থেমে যাবে।</p>
+  </section>
+
+  <section class="safety" id="safetyText">
+    <strong>নিরাপদে ব্যায়াম করো:</strong> তোমার বয়সে লক্ষ্য হলো সুস্থভাবে শক্তি ও ফিটনেস বাড়ানো—দ্রুত পেশি বানানো নয়। ব্যায়ামের আগে ৫ মিনিট ওয়ার্ম-আপ করো, সঠিক ভঙ্গি বজায় রাখো, পর্যাপ্ত খাবার ও পানি নাও এবং ৮–১০ ঘণ্টা ঘুমাও। ব্যথা, মাথা ঘোরা বা অস্বস্তি হলে থেমে যাও এবং অভিভাবককে জানাও। ভারী ওজন বা সর্বোচ্চ চেষ্টা করার দরকার নেই।
+  </section>
+  <p class="foot">FitBoy 30 · Made for healthy habits · Not medical advice</p>
+</div>
+<script>
+const plans = [
+["Foundation", [["Push-up (সহজ ভ্যারিয়েশন)", "৬–৮ বার"],["Squat","১০ বার"],["Plank","১০–১৫ সেকেন্ড"]]],
+["Easy movement", [["Glute Bridge","১০ বার"],["Bird Dog","প্রতি পাশে ৬ বার"],["হালকা হাঁটা","৫–১০ মিনিট"]]],
+["Foundation", [["Wall বা Knee Push-up","৬–৮ বার"],["Squat","১০ বার"],["Plank","১০–১৫ সেকেন্ড"]]],
+["Rest", []],
+["Foundation", [["Push-up (সহজ ভ্যারিয়েশন)","৬–৮ বার"],["Squat","১০ বার"],["Bird Dog","প্রতি পাশে ৬ বার"]]],
+["Mobility", [["হালকা হাঁটা","৫–১০ মিনিট"],["কাঁধ ও গোড়ালি নড়াচড়া","আরামমতো"],["হালকা স্ট্রেচ","আরামমতো"]]],
+["Rest", []],
+["Strength", [["Push-up (সহজ ভ্যারিয়েশন)","৬–৮ বার"],["Squat","১০–১২ বার"],["Plank","১৫ সেকেন্ড"]]],
+["Easy movement", [["Glute Bridge","১০ বার"],["Bird Dog","প্রতি পাশে ৮ বার"],["হালকা হাঁটা","৫–১০ মিনিট"]]],
+["Strength", [["Push-up (সহজ ভ্যারিয়েশন)","৬–৮ বার"],["Squat","১০–১২ বার"],["Plank","১৫–২০ সেকেন্ড"]]],
+["Rest", []],
+["Strength", [["Push-up (সহজ ভ্যারিয়েশন)","৬–৮ বার"],["Squat","১০–১২ বার"],["Bird Dog","প্রতি পাশে ৮ বার"]]],
+["Mobility", [["হালকা হাঁটা","৫–১০ মিনিট"],["হালকা স্ট্রেচ","আরামমতো"]]],
+["Rest", []],
+["Fitness", [["Push-up (সহজ ভ্যারিয়েশন)","৬–১০ বার"],["Squat","১০–১২ বার"],["Plank","১৫–২০ সেকেন্ড"]]],
+["Easy movement", [["Glute Bridge","১০–১২ বার"],["Bird Dog","প্রতি পাশে ৮ বার"]]],
+["Fitness", [["Push-up (সহজ ভ্যারিয়েশন)","৬–১০ বার"],["Squat","১০–১২ বার"],["Plank","১৫–২০ সেকেন্ড"]]],
+["Rest", []],
+["Fitness", [["Push-up (সহজ ভ্যারিয়েশন)","৬–১০ বার"],["Squat","১০–১২ বার"],["Bird Dog","প্রতি পাশে ৮ বার"]]],
+["Mobility", [["হালকা হাঁটা","৫–১০ মিনিট"],["হালকা স্ট্রেচ","আরামমতো"]]],
+["Rest", []],
+["Consistency", [["Push-up (সহজ ভ্যারিয়েশন)","৬–১০ বার"],["Squat","১০–১২ বার"],["Plank","১৫–২০ সেকেন্ড"]]],
+["Easy movement", [["Glute Bridge","১০–১২ বার"],["Bird Dog","প্রতি পাশে ৮ বার"]]],
+["Consistency", [["Push-up (সহজ ভ্যারিয়েশন)","৬–১০ বার"],["Squat","১০–১২ বার"],["Plank","১৫–২০ সেকেন্ড"]]],
+["Rest", []],
+["Consistency", [["Push-up (সহজ ভ্যারিয়েশন)","৬–১০ বার"],["Squat","১০–১২ বার"],["Bird Dog","প্রতি পাশে ৮ বার"]]],
+["Mobility", [["হালকা হাঁটা","৫–১০ মিনিট"],["হালকা স্ট্রেচ","আরামমতো"]]],
+["Rest", []],
+["Gentle finish", [["পছন্দের সহজ ব্যায়াম","৫–১০ মিনিট"],["হালকা স্ট্রেচ","আরামমতো"]]],
+["Gentle finish", [["হালকা হাঁটা","৫–১০ মিনিট"],["Bird Dog","প্রতি পাশে ৬ বার"]]],
+["Review & rest", [["হালকা হাঁটা","৫ মিনিট"],["কী ভালো লেগেছে তা লিখে রাখো","২ মিনিট"]]]
+];
+let selected = 1;
+let completed = JSON.parse(localStorage.getItem("fitboy30_completed") || "[]");
+let english = false;
+const $ = id => document.getElementById(id);
+const bnDigits = n => String(n).replace(/\d/g, d => "০১২৩৪৫৬৭৮৯"[d]);
+function render(){
+  const total=completed.length, pct=Math.round(total/30*100);
+  $("doneCount").textContent=total; $("leftCount").textContent=30-total; $("percent").textContent=pct+"%";
+  $("progressBar").style.width=pct+"%";
+  $("progressText").textContent=english?`${total} / 30 days completed`:`${bnDigits(total)} / ৩০ দিন সম্পন্ন`;
+  $("calendar").innerHTML="";
+  for(let i=1;i<=30;i++){
+    const b=document.createElement("button"); b.className="day"+(completed.includes(i)?" done":"")+(selected===i?" active":"")+(plans[i-1][1].length===0?" rest":"");
+    b.innerHTML=`${i}<small>${completed.includes(i)?"✓":(plans[i-1][1].length===0?(english?"Rest":"বিশ্রাম"):"")}</small>`;
+    b.addEventListener("click",()=>{selected=i;render()}); $("calendar").appendChild(b);
+  }
+  const p=plans[selected-1], rest=p[1].length===0;
+  $("dayTag").textContent=(english?"DAY ":"দিন ")+(english?selected:bnDigits(selected));
+  $("planTitle").textContent=english?`${p[0]} Workout`:(rest?"আজ বিশ্রামের দিন":"আজকের Workout");
+  $("planIntro").textContent=rest?(english?"Recovery matters. Take a relaxed rest day; gentle movement is optional.":"বিশ্রামও প্রশিক্ষণের অংশ। আজ আরাম করো; ইচ্ছা হলে হালকা হাঁটতে পারো।"):(english?"Warm up gently for 5 minutes. Start with 1 set; only do more if it feels comfortable.":"প্রথমে ৫ মিনিট হালকা ওয়ার্ম-আপ করো। ১ সেট দিয়ে শুরু করো; স্বাচ্ছন্দ্য হলে তবেই আরেক সেট করবে।");
+  $("exerciseList").innerHTML="";
+  if(rest){$("exerciseList").innerHTML=`<p class="note">${english?"No workout is scheduled today. Sleep well and eat regular meals.":"আজ কোনো Workout নেই। ভালো ঘুমাও এবং নিয়মিত খাবার খাও।"}</p>`}
+  else p[1].forEach(([name,qty])=>{const d=document.createElement("div");d.className="exercise";d.innerHTML=`<strong>${name}</strong><span>${qty}</span>`;$("exerciseList").appendChild(d)});
+  $("completeBtn").textContent=completed.includes(selected)?(english?"✓ Completed — undo":"✓ সম্পন্ন — বাতিল করো"):(english?"✓ Mark day complete":"✓ আজকের দিন সম্পন্ন");
+  $("nextBtn").textContent=english?"Next day →":"পরের দিন →";
+}
+$("completeBtn").addEventListener("click",()=>{completed=completed.includes(selected)?completed.filter(x=>x!==selected):[...completed,selected];localStorage.setItem("fitboy30_completed",JSON.stringify(completed));render()});
+$("nextBtn").addEventListener("click",()=>{selected=selected===30?1:selected+1;render()});
+let advanced = false;
+$("modeBtn").addEventListener("click",()=>{
+  advanced = !advanced;
+  $("modeBtn").textContent = english
+    ? (advanced ? "Advanced Mode: ON" : "Advanced Mode: OFF")
+    : (advanced ? "Advanced Mode: চালু" : "Advanced Mode: বন্ধ");
+  $("advancedTitle").textContent = english ? "⚡ Advanced Challenge" : "⚡ Advanced Challenge";
+  $("advancedIntro").textContent = english
+    ? "Focus on controlled movement and good technique. Do not rush or chase high repetitions."
+    : "এই মোডে ব্যায়ামের ভঙ্গি ও নিয়ন্ত্রণে বেশি মনোযোগ দাও। বেশি reps বা দ্রুত করার দরকার নেই।";
+  $("advancedList").style.opacity = advanced ? "1" : ".78";
+  $("advancedSafety").textContent = english
+    ? "Increase only one small thing at a time, such as 1–2 repetitions. Stop if your form changes or you feel pain, dizziness or discomfort."
+    : "একবারে একটি বিষয়ই একটু বাড়াবে—যেমন ১–২টি repetition। ভঙ্গি ঠিক না থাকলে বা ব্যথা, মাথা ঘোরা কিংবা অস্বস্তি হলে থেমে যাবে।";
+});
+$("langBtn").addEventListener("click",()=>{
+ english=!english; $("langBtn").textContent=english?"বাংলা":"English";
+ $("subtitle").textContent=english?"30-day fitness challenge · Home workouts":"৩০ দিনের ফিটনেস চ্যালেঞ্জ · বাসায় ব্যায়াম";
+ $("tagline").textContent=english?"Start gently, stay consistent":"শুরু করো ধীরে, এগিয়ে চলো নিয়মিত";
+ $("welcome").textContent=english?"Your 30-day challenge!":"তোমার ৩০ দিনের চ্যালেঞ্জ!";
+ $("heroText").textContent=english?"Build strength, stamina and healthy habits. Follow the daily plan at your own pace.":"শক্তি, স্ট্যামিনা ও সুস্থ অভ্যাস গড়ো। প্রতিদিনের পরিকল্পনা দেখে নিজের গতিতে এগিয়ে চলো।";
+ $("doneLabel").textContent=english?"Done":"সম্পন্ন"; $("leftLabel").textContent=english?"Left":"বাকি"; $("percentLabel").textContent=english?"Progress":"অগ্রগতি";
+ $("calendarTitle").textContent=english?"📅 30-day calendar":"📅 ৩০ দিনের ক্যালেন্ডার";
+ $("calendarHint").textContent=english?"Choose a day to view its plan.":"একটি দিন বেছে নিয়ে সেই দিনের পরিকল্পনা দেখো।";
+ $("calendarLegend").textContent=english?"Green = completed · Blue = selected · Rest = recovery day":"সবুজ = সম্পন্ন · নীল = নির্বাচিত · বিশ্রাম = হালকা দিন";
+ $("savedNote").textContent=english?"Progress is saved in this browser on this device.":"তোমার অগ্রগতি এই ডিভাইসের ব্রাউজারে সংরক্ষিত থাকবে।";
+ $("modeBtn").textContent=english?(advanced?"Advanced Mode: ON":"Advanced Mode: OFF"):(advanced?"Advanced Mode: চালু":"Advanced Mode: বন্ধ");
+ $("advancedIntro").textContent=english?"Focus on controlled movement and good technique. Do not rush or chase high repetitions.":"এই মোডে ব্যায়ামের ভঙ্গি ও নিয়ন্ত্রণে বেশি মনোযোগ দাও। বেশি reps বা দ্রুত করার দরকার নেই।";
+ $("advancedSafety").textContent=english?"Increase only one small thing at a time, such as 1–2 repetitions. Stop if your form changes or you feel pain, dizziness or discomfort.":"একবারে একটি বিষয়ই একটু বাড়াবে—যেমন ১–২টি repetition। ভঙ্গি ঠিক না থাকলে বা ব্যথা, মাথা ঘোরা কিংবা অস্বস্তি হলে থেমে যাবে।";
+ $("safetyText").innerHTML=english?"<strong>Train safely:</strong> At your age, focus on healthy strength and fitness, not rapid muscle growth. Warm up for 5 minutes, use good form, eat regular meals, drink water and sleep 8–10 hours. Stop if you feel pain, dizziness or discomfort and tell a parent/guardian. Heavy weights and max-effort workouts are not needed.":"<strong>নিরাপদে ব্যায়াম করো:</strong> তোমার বয়সে লক্ষ্য হলো সুস্থভাবে শক্তি ও ফিটনেস বাড়ানো—দ্রুত পেশি বানানো নয়। ব্যায়ামের আগে ৫ মিনিট ওয়ার্ম-আপ করো, সঠিক ভঙ্গি বজায় রাখো, পর্যাপ্ত খাবার ও পানি নাও এবং ৮–১০ ঘণ্টা ঘুমাও। ব্যথা, মাথা ঘোরা বা অস্বস্তি হলে থেমে যাও এবং অভিভাবককে জানাও। ভারী ওজন বা সর্বোচ্চ চেষ্টা করার দরকার নেই।";
+ render();
+});
+if("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("./sw.js").catch(()=>{});
+render();
+</script>
+</body></html>
